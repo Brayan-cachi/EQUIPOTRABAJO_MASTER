@@ -1,0 +1,30 @@
+{%extends "base.html"%}
+
+{%block content%}
+<h1>Crear Tarea</h1>
+
+
+
+<div class="row justify-content-center mt-4">
+    <div class="col-md-6">
+        <div class="card shadow-sm">
+            <div class="card-header bg-primary text-white">
+                <h3 class="mb-0">Agregar Tarea</h3>
+            </div>
+            <div class="card-body">
+                <form class="form-control" action="{{url_for('bp_tarea.create')}}" method="POST">
+                    <div class="mb-3">
+                        <label for="exampleInputEmail1" class="form-label">Descripcion</label>
+                        <input type="text" class="form-control" id="exampleInputEmail1" name="descripcion">
+                    </div>
+                    <div class="mb-3">
+                        <label for="exampleInputPassword1" class="form-label">Completado</label>
+                        <input type="checkbox" class="form-checkbox" id="exampleInputPassword1" name="completado">
+                    </div>
+                    <button type="submit" class="btn btn-primary">Registrar</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{%endblock%}

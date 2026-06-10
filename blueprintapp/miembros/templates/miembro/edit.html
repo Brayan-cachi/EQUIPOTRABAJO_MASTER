@@ -1,0 +1,40 @@
+{%extends 'base.html'%}
+
+{%block content%}
+<h1>Editar Miembro</h1>
+
+<a class="btn btn-secondary mb-3" href="{{url_for('bp_miembro.index')}}">Volver</a>
+
+
+<div class="row justify-content-center mt-4">
+    <div class="col-md-6">
+        <div class="card shadow-sm">
+            <div class="card-header bg-primary text-white">
+                <h3 class="mb-0">Editar Miembro</h3>
+            </div>
+            <div class="card-body">
+                <form class="form-control" action="{{url_for('bp_miembro.edit',id=miembro.id)}}" method="POST">
+                    <div class="mb-3">
+                        <label for="exampleInputEmail1" class="form-label">Nombre</label>
+                        <input type="text" class="form-control" id="exampleInputEmail1" name="nombre"
+                            value="{{miembro.nombre}}">
+                    </div>
+                    <div class="mb-3">
+                        <label for="exampleInputPassword1" class="form-label">Email</label>
+                        <input type="email" class="form-control" id="exampleInputPassword1" name="email"
+                            value="{{miembro.email}}">
+                    </div>
+                    <div class="mb-3">
+                        <label for="exampleInputPassword1" class="form-label">Username</label>
+                        <input type="text" class="form-control" id="exampleInputPassword1" name="username"
+                            value="{{miembro.username}}">
+                    </div>
+                    <button type="submit" class="btn btn-primary">Editar</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+{%endblock%}

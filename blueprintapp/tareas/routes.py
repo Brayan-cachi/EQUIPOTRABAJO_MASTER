@@ -1,0 +1,71 @@
+from flask import request, render_template, redirect, url_for, Blueprint
+from flask_login import login_required
+
+#Referencia a la base de datos
+from blueprintapp.app import db
+
+#Modelo con los que interactua el modulo
+from blueprintapp.tareas.models import Tarea
+
+
+bp_tarea = Blueprint('bp_tarea',__name__,template_folder='templates')
+
+
+
+
+@bp_tarea.route("/")
+@login_required
+def index():
+    tareas = Tarea.query.all()
+    return render_template('tareas/index.html',tareas=tareas)
+
+@bp_tarea.route("/create",methods=['GET','POST'])
+@login_required
+def create():
+    if request.method == 'GET':
+        return render_template("tareas/create.html")
+    elif request.method == 'POST':
+        descripcion = request.form.get('descripcion')
+        completado = True if 'completado' in request.form.keys() else False
+
+        
+        #CREAR UN OBJETO MIEMBRO
+
+        tarea = Tarea(descripcion=descripcion,completado=completado)
+
+        #Insertar en la bd a travez del ORM
+
+        db.session.add(tarea)
+        db.session.commit()
+        #REDIRECCION AL LISTADO DE MIEMBROS
+        return redirect(url_for('bp_tarea.index'))    
+    
+@bp_tarea.route("/edit/<int:id>",methods=['POST','GET'])
+@login_required
+def edit(id):
+
+    tarea = Tarea.query.get_or_404(id)
+    if request.method == "POST":
+
+        tarea.descripcion = request.form.get('descripcion')
+        tarea.completado = True if 'completado' in request.form.keys() else False
+
+        db.session.commit()
+        return redirect(url_for('bp_tarea.index'))
+    
+    return render_template("tareas/edit.html", tarea=tarea)
+
+
+
+# 2. RUTA DE ELIMINACIÓN NUEVA
+@bp_tarea.route("/delete/<int:id>",methods=['GET','POST'])
+@login_required
+def delete(id):
+    # Buscamos el registro
+    tarea = Tarea.query.get_or_404(id)
+    
+    # Lo eliminamos y confirmamos los cambios
+    db.session.delete(tarea)
+    db.session.commit()
+    
+    return redirect(url_for('bp_tarea.index'))

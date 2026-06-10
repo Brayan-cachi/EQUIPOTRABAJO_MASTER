@@ -1,0 +1,49 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="container mt-4">
+    <div class="row mb-5 text-center">
+        <div class="col">
+            <h1 class="display-5 fw-bold text-primary">Panel de Control</h1>
+            <p class="lead text-muted">Sistema de Gestión del Equipo de Trabajo</p>
+            <h2 class="display-5 fw-bold text-dark mb-3">
+            Bienvenido, {{ current_user.nombre }}
+        </h2>
+        </div>
+    </div>
+
+    <div class="row justify-content-center g-4">
+        
+        <div class="col-md-5">
+            <div class="card h-100 shadow-sm border-0 text-center card-hover">
+                <div class="card-body p-5">
+                    <h2 class="card-title h3 fw-bold">Miembros</h2>
+                    <p class="card-text text-muted mb-4">Administra el personal del equipo. Registra nuevos integrantes, edita su información o dálos de baja.</p>
+                    <a href="{{ url_for('bp_miembro.index') }}" class="btn btn-primary btn-lg w-100 fw-bold">Gestionar Miembros</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-5">
+            <div class="card h-100 shadow-sm border-0 text-center card-hover">
+                <div class="card-body p-5">
+                    <h2 class="card-title h3 fw-bold">Tareas</h2>
+                    <p class="card-text text-muted mb-4">Controla el flujo de trabajo. Asigna nuevas actividades, actualiza descripciones y supervisa su estado.</p>
+                    <a href="{{ url_for('bp_tarea.index') }}" class="btn btn-success btn-lg w-100 fw-bold">Gestionar Tareas</a>
+                </div>
+            </div>
+        </div>
+
+    </div>
+</div>
+
+<style>
+    .card-hover {
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+    .card-hover:hover {
+        transform: translateY(-8px);
+        box-shadow: 0 .5rem 1rem rgba(0,0,0,.15)!important;
+    }
+</style>
+{% endblock %}

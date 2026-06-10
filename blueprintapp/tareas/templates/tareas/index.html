@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h1>Listado de tareas</h1>
+<a class="btn btn-secondary mb-3" href="{{url_for('bp_tarea.create')}}">Nueva Tarea</a>
+
+<table class="table table-striped table-hover">
+    <thead class="table-dark">
+        <tr>
+            <th>Descripcion</th>
+            <th>Completado</th>
+            <th></th> <th></th> 
+        </tr>
+    </thead>
+    <tbody>
+        {% for item in tareas %}
+            <tr>
+                <td class="align-middle">{{ item.descripcion }}</td>
+                
+                <td class="align-middle">{{ "Completado" if item.completado else "No completado" }}</td>
+                <td class="text-center">
+                    <a class="btn btn-warning btn-sm" href="{{url_for('bp_tarea.edit',id=item.id)}}">Editar</a>
+                </td>
+                <td class="text-center">
+                    <a class="btn btn-danger btn-sm" href="{{url_for('bp_tarea.delete',id=item.id)}}" onclick="return confirm('¿Estás seguro de eliminar este registro?');">Eliminar</a>
+                </td>
+            </tr>
+        {% else %}
+            <tr>
+                <td colspan="4" class="text-center">No hay tareas registradas.</td>
+            </tr>
+        {% endfor %}
+    </tbody>
+</table>
+
+{% endblock %}
